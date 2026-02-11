@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Saahiba ❤️</title>
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial, sans-serif;
+            background-color: #ffe6f0;
+            margin-top: 100px;
+        }
+
+        h1 {
+            font-size: 40px;
+            color: #ff4d88;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            font-size: 20px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            margin: 20px;
+            transition: 0.3s;
+        }
+
+        #yesBtn {
+            background-color: #ff4d88;
+            color: white;
+        }
+
+        #noBtn {
+            background-color: #999;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Saahiba, Will You Be My Valentine? 💖</h1>
+
+<button class="btn" id="yesBtn" onclick="yesClicked()">Yes 💕</button>
+<button class="btn" id="noBtn" onclick="noClicked()">No 😢</button>
+
+<script>
+    let noClickCount = 0;
+    let yesSize = 20; // starting font size
+    let noSize = 20;
+
+    function yesClicked() {
+        document.body.innerHTML = `
+            <h1>YAYYYY SAAHIBA!!! 💖💖💖</h1>
+            <h2>I knew you'd say yes 😌🌹</h2>
+        `;
+    }
+
+    function noClicked() {
+        const noBtn = document.getElementById("noBtn");
+        const yesBtn = document.getElementById("yesBtn");
+
+        noClickCount++;
+
+        // Make YES bigger every time
+        yesSize += 10;
+        yesBtn.style.fontSize = yesSize + "px";
+
+        // Make NO smaller every time
+        noSize -= 4;
+        if (noSize > 5) {
+            noBtn.style.fontSize = noSize + "px";
+        }
+
+        if (noClickCount === 1) {
+            noBtn.innerText = "Are you sure?";
+        } 
+        else if (noClickCount === 2) {
+            noBtn.innerText = "think again 😤";
+        } 
+        else if (noClickCount === 3) {
+            noBtn.innerText = "That's illegal";
+        } 
+        else if (noClickCount === 4) {
+            noBtn.innerText = "nautanki mat karo";
+        } 
+        else if (noClickCount === 5) {
+            noBtn.innerText = "Yes";
+            noBtn.disabled = true;   // makes it unclickable
+            noBtn.style.opacity = "0.5";
+            noBtn.style.cursor = "not-allowed";
+        }
+    }
+</script>
+
+</body>
+</html>
